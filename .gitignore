@@ -1,0 +1,4 @@
+public/supabase-config.js
+.env
+.netlify/
+node_modules/
