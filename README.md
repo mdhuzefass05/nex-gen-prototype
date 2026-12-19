@@ -2,7 +2,7 @@
 
 This edition hosts the dashboard on Netlify and uses Supabase Auth + Postgres for shared, cross-device data. Admins enter `salman11` or `huzefa05`; a Netlify Function privately maps each username to the corresponding Supabase email identity. Only the two Auth user IDs inserted into `app_admins` can read or change the shared dashboard row.
 
-## Before you start
+## Before you start .
 
 - A GitHub account connected to Netlify.
 - A Supabase account.
