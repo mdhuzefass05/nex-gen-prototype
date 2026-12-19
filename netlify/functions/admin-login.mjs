@@ -50,7 +50,14 @@ export default async function adminLogin(request) {
   const supabase = createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   });
+  console.log('Username:', username);
+  console.log('Email:', email);
+  console.log('SUPABASE_URL:', url);
+  console.log('Has Publishable Key:', Boolean(key));
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  console.log('Supabase Error:', error);
+  console.log('User authenticated:', Boolean(data?.user));
+  console.log('Session created:', Boolean(data?.session));
   if (error || !data.session || !data.user) {
     return json({ error: 'Username or password is incorrect.' }, 401);
   }
