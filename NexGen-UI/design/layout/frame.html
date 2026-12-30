@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexGen Creators • Layout reference</title>
+
+<link rel="stylesheet" href="studio.css">
+<script src="screens.js"></script>
+<script>
+const currentPreview=views.find(v=>v.key===location.hash.slice(1))||views[0];
+if(currentPreview.source==='extra'){
+ const link=document.createElement('link');link.rel='stylesheet';link.href='additional.css';document.head.append(link);
+}
+</script>
+<style>
+*{transition:none!important;caret-color:transparent!important}
+body[data-static] button,body[data-static] input,body[data-static] textarea,body[data-static] select{pointer-events:none}
+</style>
+</head>
+<body>
+<aside class="side"><div class="logo" id="brand"></div><nav id="navigation" aria-label="Workspace"></nav>
+<div class="sidefoot"><div class="sample"><b>Demo workspace</b>Sample data only. Changes last until you reload.<br><button data-action="reset">Reset demo</button></div><div class="profile"><span class="avatar">AR</span><div><b>Asha Rao</b><small>Studio admin</small></div></div></div></aside>
+<main><div class="frame"><div class="mobile mobtop row"><div id="mobbrand" class="flex mobilelogo"></div><div class="flex"><span class="small">Demo</span><button class="close" data-action="search" id="mobsearch" aria-label="Search projects"></button></div></div>
+<header class="row"><div><h1 id="title"></h1><div id="date" class="date"></div></div><div class="tools flex"><button class="btn searchbtn" data-action="search" id="search" aria-label="Search projects"></button><button class="btn primary" id="new" data-action="new" aria-label="New project"></button></div></header>
+<div id="content"></div></div></main><nav id="mobile" class="mobnav" aria-label="Workspace"></nav><dialog id="dlg" aria-labelledby="heading"></dialog><div role="status" id="notice"></div>
+
+<script src="studio.js"></script>
+<script src="states.js"></script>
+<script>
+document.title=currentPreview.label+' | Layout reference';
+showPreview(currentPreview.key);
+if(currentPreview.source==='extra')document.body.dataset.static='true';
+window.addEventListener('hashchange',()=>location.reload());
+window.previewReady=true;
+</script></body></html>

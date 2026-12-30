@@ -1,0 +1,2419 @@
+{
+  "browser": "159.0.8154.113",
+  "scale": 1,
+  "screens": [
+    [
+      "desktop",
+      1440,
+      1050
+    ],
+    [
+      "tablet",
+      1024,
+      1152
+    ],
+    [
+      "phone",
+      390,
+      844
+    ],
+    [
+      "compact",
+      768,
+      1024
+    ]
+  ],
+  "views": [
+    {
+      "key": "01-overview",
+      "label": "Studio overview",
+      "section": "Overview",
+      "source": "demo",
+      "note": "Start with the next shoot, three urgent tasks, four metrics and the active project list."
+    },
+    {
+      "key": "02-login",
+      "label": "Sign in",
+      "section": "Account",
+      "source": "extra",
+      "note": "Keep the headline separate from the artwork. Show the real sign-in form in production."
+    },
+    {
+      "key": "03-login-error",
+      "label": "Sign-in error",
+      "section": "Account",
+      "source": "extra",
+      "note": "Keep the username visible, explain the error once and let the user retry."
+    },
+    {
+      "key": "04-projects",
+      "label": "All projects",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Show all seven sample jobs and distinguish delivered work from open jobs."
+    },
+    {
+      "key": "05-filter-active",
+      "label": "Active projects",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Keep the Active filter selected. Delivered jobs leave this view."
+    },
+    {
+      "key": "06-filter-shoot",
+      "label": "Shoot filter",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Two scheduled projects with visible owners and deadlines."
+    },
+    {
+      "key": "07-filter-edit",
+      "label": "Edit filter",
+      "section": "Projects",
+      "source": "demo",
+      "note": "The overdue edit remains first in the list."
+    },
+    {
+      "key": "08-filter-review",
+      "label": "Review filter",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Only work awaiting client review appears here."
+    },
+    {
+      "key": "09-filter-delivered",
+      "label": "Delivered filter",
+      "section": "Projects",
+      "source": "demo",
+      "note": "A completed project can still have an outstanding balance."
+    },
+    {
+      "key": "10-new-project",
+      "label": "New project",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Group client, owner, fee and schedule details. On phones scroll to reach the last fields."
+    },
+    {
+      "key": "11-edit-project",
+      "label": "Edit project",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Keep the existing project details visible when editing."
+    },
+    {
+      "key": "12-project-details",
+      "label": "Project details",
+      "section": "Projects",
+      "source": "demo",
+      "note": "Show the owner, target date, balance, brief and next action together."
+    },
+    {
+      "key": "13-edit-details",
+      "label": "Overdue edit",
+      "section": "Projects",
+      "source": "demo",
+      "note": "The deadline and the next production step remain visible."
+    },
+    {
+      "key": "14-approve",
+      "label": "Review decision",
+      "section": "Reviews",
+      "source": "demo",
+      "note": "The demo combines confirmation and delivery. Use the separate approval workflow in production."
+    },
+    {
+      "key": "15-delivered",
+      "label": "Delivered job",
+      "section": "Projects",
+      "source": "demo",
+      "note": "A delivered job keeps its finance actions but has no automatic next stage."
+    },
+    {
+      "key": "16-costs",
+      "label": "Project costs and receipts",
+      "section": "Projects",
+      "source": "extra",
+      "note": "Preserve finance fields from the existing app and keep earned labor separate from expenses."
+    },
+    {
+      "key": "17-remove",
+      "label": "Delete project",
+      "section": "Projects",
+      "source": "extra",
+      "note": "State exactly what will happen to linked work before confirmation."
+    },
+    {
+      "key": "18-search",
+      "label": "Find a project",
+      "section": "Search",
+      "source": "demo",
+      "note": "The slash shortcut opens a project and client search."
+    },
+    {
+      "key": "19-search-results",
+      "label": "Search results",
+      "section": "Search",
+      "source": "demo",
+      "note": "Searching for Northline returns both of its productions."
+    },
+    {
+      "key": "20-search-empty",
+      "label": "No search results",
+      "section": "Search",
+      "source": "demo",
+      "note": "Use a no-match message without implying there are no saved jobs."
+    },
+    {
+      "key": "21-empty-projects",
+      "label": "First project",
+      "section": "Projects",
+      "source": "extra",
+      "note": "Use this onboarding state only when there are no projects at all."
+    },
+    {
+      "key": "22-agenda",
+      "label": "Shoot agenda",
+      "section": "Schedule",
+      "source": "demo",
+      "note": "Upcoming shoots and production deadlines appear in separate lists."
+    },
+    {
+      "key": "23-calendar",
+      "label": "Month calendar",
+      "section": "Schedule",
+      "source": "extra",
+      "note": "A selected date opens the daily agenda. Keep event dots and short labels readable on phones."
+    },
+    {
+      "key": "24-call-sheet",
+      "label": "Call sheet",
+      "section": "Schedule",
+      "source": "demo",
+      "note": "Show the lead, delivery target, call time, location and shoot notes."
+    },
+    {
+      "key": "25-booking",
+      "label": "Schedule a shoot",
+      "section": "Schedule",
+      "source": "extra",
+      "note": "Support time, duration, owner, crew, location and equipment details."
+    },
+    {
+      "key": "26-overlap",
+      "label": "Booking conflict",
+      "section": "Schedule",
+      "source": "demo",
+      "note": "A conflicting call time shows an actionable message and preserves the entered details."
+    },
+    {
+      "key": "27-outcome",
+      "label": "Shoot outcome",
+      "section": "Schedule",
+      "source": "extra",
+      "note": "Make postponement explicit. Ask for the replacement date and keep the project in Shoot."
+    },
+    {
+      "key": "28-no-shoot",
+      "label": "No upcoming shoots",
+      "section": "Schedule",
+      "source": "demo",
+      "note": "Preserve the feature panel with an invitation to schedule the next shoot."
+    },
+    {
+      "key": "29-clients",
+      "label": "Client accounts",
+      "section": "Clients",
+      "source": "demo",
+      "note": "Show one balance and project count for each client."
+    },
+    {
+      "key": "30-client-detail",
+      "label": "Client projects",
+      "section": "Clients",
+      "source": "demo",
+      "note": "Limit the selection to Northline Outdoors and expose Clear selection."
+    },
+    {
+      "key": "31-finance",
+      "label": "Finances",
+      "section": "Finances",
+      "source": "demo",
+      "note": "Show the four summary numbers and client balances ordered by amount due."
+    },
+    {
+      "key": "32-finance-costs",
+      "label": "Costs and margins",
+      "section": "Finances",
+      "source": "extra",
+      "note": "Separate project net, unassigned labor and studio net. Group fee and cost bars by shoot month."
+    },
+    {
+      "key": "33-payment",
+      "label": "Record a payment",
+      "section": "Finances",
+      "source": "demo",
+      "note": "The opening balance and remaining balance sit above the entry action."
+    },
+    {
+      "key": "34-partial",
+      "label": "Partial payment",
+      "section": "Finances",
+      "source": "demo",
+      "note": "Preview the remaining amount before saving a ₹5,000 receipt."
+    },
+    {
+      "key": "35-history",
+      "label": "Payment history",
+      "section": "Finances",
+      "source": "demo",
+      "note": "The dated receipt follows the opening balance and reduces the total exactly once."
+    },
+    {
+      "key": "36-paid",
+      "label": "Paid in full",
+      "section": "Finances",
+      "source": "demo",
+      "note": "No more payment fields are needed when there is no outstanding balance."
+    },
+    {
+      "key": "37-receipt",
+      "label": "Receipt details",
+      "section": "Finances",
+      "source": "extra",
+      "note": "Extend the simple demo with dates, payment method, reference and paise precision."
+    },
+    {
+      "key": "38-reminder",
+      "label": "Payment follow-up",
+      "section": "Finances",
+      "source": "extra",
+      "note": "Make a reminder editable and offer a copy action. Sending is outside the demo."
+    },
+    {
+      "key": "39-team",
+      "label": "Team assignments",
+      "section": "Team",
+      "source": "demo",
+      "note": "List active and total projects by owner. Keep payroll available as a separate view."
+    },
+    {
+      "key": "40-owner",
+      "label": "Owner projects",
+      "section": "Team",
+      "source": "demo",
+      "note": "The selected owner scopes the list independently of stage."
+    },
+    {
+      "key": "41-payroll",
+      "label": "Team and payouts",
+      "section": "Team",
+      "source": "extra",
+      "note": "Preserve earned, paid and due amounts and access to the work log."
+    },
+    {
+      "key": "42-add-member",
+      "label": "Add member",
+      "section": "Team",
+      "source": "extra",
+      "note": "Include the four rates used by the original payroll workflow."
+    },
+    {
+      "key": "43-edit-member",
+      "label": "Edit member",
+      "section": "Team",
+      "source": "extra",
+      "note": "Preserve historical pay rates and explain why a member with work history cannot be deleted."
+    },
+    {
+      "key": "44-work",
+      "label": "Log work",
+      "section": "Team",
+      "source": "extra",
+      "note": "Show the project, work type, date, units and pay calculation together."
+    },
+    {
+      "key": "45-work-paid",
+      "label": "Edit paid work",
+      "section": "Team",
+      "source": "extra",
+      "note": "A quarter unit at ₹501 results in precisely ₹125.25 earned and paid."
+    },
+    {
+      "key": "46-cut-review",
+      "label": "Cut review",
+      "section": "Reviews",
+      "source": "extra",
+      "note": "Review one version, track feedback by timecode and keep approval separate from delivery."
+    },
+    {
+      "key": "47-revisions",
+      "label": "Request changes",
+      "section": "Reviews",
+      "source": "extra",
+      "note": "Tie the request to the current version and return the job to Edit."
+    },
+    {
+      "key": "48-export",
+      "label": "Export data",
+      "section": "Data",
+      "source": "extra",
+      "note": "Distinguish two filtered rows from all seven projects and separate payroll export."
+    },
+    {
+      "key": "49-restore",
+      "label": "Backup preview",
+      "section": "Data",
+      "source": "extra",
+      "note": "Review counts and preserve a current backup before replacing shared data."
+    },
+    {
+      "key": "50-import-error",
+      "label": "Import validation",
+      "section": "Data",
+      "source": "extra",
+      "note": "Identify the invalid record and explain that the existing workspace is unchanged."
+    },
+    {
+      "key": "51-saving",
+      "label": "Saving changes",
+      "section": "Sync",
+      "source": "extra",
+      "note": "Use a small status indicator while the server confirms a write."
+    },
+    {
+      "key": "52-offline",
+      "label": "Offline draft",
+      "section": "Sync",
+      "source": "extra",
+      "note": "Warn before closing this tab and keep Retry accessible."
+    },
+    {
+      "key": "53-conflict",
+      "label": "Resolve a conflict",
+      "section": "Sync",
+      "source": "extra",
+      "note": "Compare the local draft, original receipt and latest shared amount before resolving a same-field conflict."
+    },
+    {
+      "key": "54-account",
+      "label": "Account menu",
+      "section": "Account",
+      "source": "extra",
+      "note": "Show the signed-in administrator, sync status, data tools and sign-out action."
+    },
+    {
+      "key": "55-sign-out",
+      "label": "Unsaved changes",
+      "section": "Sync",
+      "source": "extra",
+      "note": "Offer retry, cancel and an explicit discard action before leaving with unsaved changes."
+    },
+    {
+      "key": "56-mobile-more",
+      "label": "More menu",
+      "section": "Account",
+      "source": "demo",
+      "note": "On phones this menu provides access to Clients, Finances and Team.",
+      "only": "phone"
+    },
+    {
+      "key": "57-saved",
+      "label": "Payment confirmation",
+      "section": "Sync",
+      "source": "demo",
+      "note": "Show success after a recorded payment and update the collection and balance metrics."
+    },
+    {
+      "key": "58-caught-up",
+      "label": "All caught up",
+      "section": "Overview",
+      "source": "demo",
+      "note": "When all urgent work is resolved, keep the card in place and use a positive empty state."
+    },
+    {
+      "key": "59-workspace",
+      "label": "Production navigation",
+      "section": "Overview",
+      "source": "extra",
+      "note": "Use the same layout as the demo with account access, sync and data actions in place of sample controls."
+    },
+    {
+      "key": "60-compact",
+      "label": "Compact navigation",
+      "section": "Overview",
+      "source": "demo",
+      "note": "Below the expanded sidebar breakpoint, keep icons and labels together in the rail.",
+      "only": "compact"
+    }
+  ],
+  "captures": [
+    {
+      "key": "01-overview",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/01-overview.png",
+      "scroll": 17,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/01-overview-scroll.png"
+    },
+    {
+      "key": "01-overview",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/01-overview.png",
+      "scroll": 658,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/01-overview-scroll.png"
+    },
+    {
+      "key": "01-overview",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/01-overview.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "02-login",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/02-login.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "02-login",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/02-login.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "02-login",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/02-login.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "03-login-error",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/03-login-error.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "03-login-error",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/03-login-error.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "03-login-error",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/03-login-error.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "04-projects",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/04-projects.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "04-projects",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/04-projects.png",
+      "scroll": 166,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/04-projects-scroll.png"
+    },
+    {
+      "key": "04-projects",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/04-projects.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "05-filter-active",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/05-filter-active.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "05-filter-active",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/05-filter-active.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "05-filter-active",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/05-filter-active.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "06-filter-shoot",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/06-filter-shoot.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "06-filter-shoot",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/06-filter-shoot.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "06-filter-shoot",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/06-filter-shoot.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "07-filter-edit",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/07-filter-edit.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "07-filter-edit",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/07-filter-edit.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "07-filter-edit",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/07-filter-edit.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "08-filter-review",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/08-filter-review.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "08-filter-review",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/08-filter-review.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "08-filter-review",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/08-filter-review.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "09-filter-delivered",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/09-filter-delivered.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "09-filter-delivered",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/09-filter-delivered.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "09-filter-delivered",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/09-filter-delivered.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "10-new-project",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/10-new-project.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "10-new-project",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/10-new-project.png",
+      "scroll": 251,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/10-new-project-scroll.png"
+    },
+    {
+      "key": "10-new-project",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/10-new-project.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "11-edit-project",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/11-edit-project.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "11-edit-project",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/11-edit-project.png",
+      "scroll": 251,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/11-edit-project-scroll.png"
+    },
+    {
+      "key": "11-edit-project",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/11-edit-project.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "12-project-details",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/12-project-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "12-project-details",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/12-project-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "12-project-details",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/12-project-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "13-edit-details",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/13-edit-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "13-edit-details",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/13-edit-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "13-edit-details",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/13-edit-details.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "14-approve",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/14-approve.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "14-approve",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/14-approve.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "14-approve",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/14-approve.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "15-delivered",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/15-delivered.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "15-delivered",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/15-delivered.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "15-delivered",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/15-delivered.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "16-costs",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/16-costs.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "16-costs",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/16-costs.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "16-costs",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/16-costs.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "17-remove",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/17-remove.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "17-remove",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/17-remove.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "17-remove",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/17-remove.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "18-search",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/18-search.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "18-search",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/18-search.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "18-search",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/18-search.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "19-search-results",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/19-search-results.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "19-search-results",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/19-search-results.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "19-search-results",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/19-search-results.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "20-search-empty",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/20-search-empty.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "20-search-empty",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/20-search-empty.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "20-search-empty",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/20-search-empty.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "21-empty-projects",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/21-empty-projects.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "21-empty-projects",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/21-empty-projects.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "21-empty-projects",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/21-empty-projects.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "22-agenda",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/22-agenda.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "22-agenda",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/22-agenda.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "22-agenda",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/22-agenda.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "23-calendar",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/23-calendar.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "23-calendar",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/23-calendar.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "23-calendar",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/23-calendar.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "24-call-sheet",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/24-call-sheet.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "24-call-sheet",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/24-call-sheet.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "24-call-sheet",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/24-call-sheet.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "25-booking",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/25-booking.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "25-booking",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/25-booking.png",
+      "scroll": 161,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/25-booking-scroll.png"
+    },
+    {
+      "key": "25-booking",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/25-booking.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "26-overlap",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/26-overlap.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "26-overlap",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/26-overlap.png",
+      "scroll": 308,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/26-overlap-scroll.png"
+    },
+    {
+      "key": "26-overlap",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/26-overlap.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "27-outcome",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/27-outcome.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "27-outcome",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/27-outcome.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "27-outcome",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/27-outcome.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "28-no-shoot",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/28-no-shoot.png",
+      "scroll": 17,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/28-no-shoot-scroll.png"
+    },
+    {
+      "key": "28-no-shoot",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/28-no-shoot.png",
+      "scroll": 658,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/28-no-shoot-scroll.png"
+    },
+    {
+      "key": "28-no-shoot",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/28-no-shoot.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "29-clients",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/29-clients.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "29-clients",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/29-clients.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "29-clients",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/29-clients.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "30-client-detail",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/30-client-detail.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "30-client-detail",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/30-client-detail.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "30-client-detail",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/30-client-detail.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "31-finance",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/31-finance.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "31-finance",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/31-finance.png",
+      "scroll": 147,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/31-finance-scroll.png"
+    },
+    {
+      "key": "31-finance",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/31-finance.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "32-finance-costs",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/32-finance-costs.png",
+      "scroll": 124,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/32-finance-costs-scroll.png"
+    },
+    {
+      "key": "32-finance-costs",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/32-finance-costs.png",
+      "scroll": 1108,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "middle": "screens/phone/32-finance-costs-middle.png",
+      "second": "screens/phone/32-finance-costs-scroll.png"
+    },
+    {
+      "key": "32-finance-costs",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/32-finance-costs.png",
+      "scroll": 4,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "33-payment",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/33-payment.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "33-payment",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/33-payment.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "33-payment",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/33-payment.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "34-partial",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/34-partial.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "34-partial",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/34-partial.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "34-partial",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/34-partial.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "35-history",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/35-history.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "35-history",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/35-history.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "35-history",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/35-history.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "36-paid",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/36-paid.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "36-paid",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/36-paid.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "36-paid",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/36-paid.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "37-receipt",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/37-receipt.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "37-receipt",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/37-receipt.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "37-receipt",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/37-receipt.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "38-reminder",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/38-reminder.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "38-reminder",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/38-reminder.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "38-reminder",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/38-reminder.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "39-team",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/39-team.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "39-team",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/39-team.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "39-team",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/39-team.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "40-owner",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/40-owner.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "40-owner",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/40-owner.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "40-owner",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/40-owner.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "41-payroll",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/41-payroll.png",
+      "scroll": 38,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/41-payroll-scroll.png"
+    },
+    {
+      "key": "41-payroll",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/41-payroll.png",
+      "scroll": 760,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "middle": "screens/phone/41-payroll-middle.png",
+      "second": "screens/phone/41-payroll-scroll.png"
+    },
+    {
+      "key": "41-payroll",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/41-payroll.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "42-add-member",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/42-add-member.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "42-add-member",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/42-add-member.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "42-add-member",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/42-add-member.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "43-edit-member",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/43-edit-member.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "43-edit-member",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/43-edit-member.png",
+      "scroll": 72,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/43-edit-member-scroll.png"
+    },
+    {
+      "key": "43-edit-member",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/43-edit-member.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "44-work",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/44-work.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "44-work",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/44-work.png",
+      "scroll": 179,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/44-work-scroll.png"
+    },
+    {
+      "key": "44-work",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/44-work.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "45-work-paid",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/45-work-paid.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "45-work-paid",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/45-work-paid.png",
+      "scroll": 266,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/45-work-paid-scroll.png"
+    },
+    {
+      "key": "45-work-paid",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/45-work-paid.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "46-cut-review",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/46-cut-review.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "46-cut-review",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/46-cut-review.png",
+      "scroll": 268,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/46-cut-review-scroll.png"
+    },
+    {
+      "key": "46-cut-review",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/46-cut-review.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "47-revisions",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/47-revisions.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "47-revisions",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/47-revisions.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "47-revisions",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/47-revisions.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "48-export",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/48-export.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "48-export",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/48-export.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "48-export",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/48-export.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "49-restore",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/49-restore.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "49-restore",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/49-restore.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "49-restore",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/49-restore.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "50-import-error",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/50-import-error.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "50-import-error",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/50-import-error.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "50-import-error",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/50-import-error.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "51-saving",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/51-saving.png",
+      "scroll": 109,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/51-saving-scroll.png"
+    },
+    {
+      "key": "51-saving",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/51-saving.png",
+      "scroll": 749,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "middle": "screens/phone/51-saving-middle.png",
+      "second": "screens/phone/51-saving-scroll.png"
+    },
+    {
+      "key": "51-saving",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/51-saving.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "52-offline",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/52-offline.png",
+      "scroll": 109,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/52-offline-scroll.png"
+    },
+    {
+      "key": "52-offline",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/52-offline.png",
+      "scroll": 769,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "middle": "screens/phone/52-offline-middle.png",
+      "second": "screens/phone/52-offline-scroll.png"
+    },
+    {
+      "key": "52-offline",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/52-offline.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "53-conflict",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/53-conflict.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "53-conflict",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/53-conflict.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "53-conflict",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/53-conflict.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "54-account",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/54-account.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "54-account",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/54-account.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "54-account",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/54-account.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "55-sign-out",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/55-sign-out.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "55-sign-out",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/55-sign-out.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "55-sign-out",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/55-sign-out.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "56-mobile-more",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/56-mobile-more.png",
+      "scroll": 0,
+      "dialog": true,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "57-saved",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/57-saved.png",
+      "scroll": 17,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/57-saved-scroll.png"
+    },
+    {
+      "key": "57-saved",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/57-saved.png",
+      "scroll": 658,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/57-saved-scroll.png"
+    },
+    {
+      "key": "57-saved",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/57-saved.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "58-caught-up",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/58-caught-up.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "58-caught-up",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/58-caught-up.png",
+      "scroll": 517,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/58-caught-up-scroll.png"
+    },
+    {
+      "key": "58-caught-up",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/58-caught-up.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "59-workspace",
+      "device": "desktop",
+      "width": 1440,
+      "height": 1050,
+      "file": "screens/desktop/59-workspace.png",
+      "scroll": 17,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/desktop/59-workspace-scroll.png"
+    },
+    {
+      "key": "59-workspace",
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "screens/phone/59-workspace.png",
+      "scroll": 658,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": [],
+      "second": "screens/phone/59-workspace-scroll.png"
+    },
+    {
+      "key": "59-workspace",
+      "device": "tablet",
+      "width": 1024,
+      "height": 1152,
+      "file": "screens/tablet/59-workspace.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    },
+    {
+      "key": "60-compact",
+      "device": "compact",
+      "width": 768,
+      "height": 1024,
+      "file": "screens/compact/60-compact.png",
+      "scroll": 0,
+      "dialog": false,
+      "overflow": 0,
+      "innerOverflow": []
+    }
+  ]
+}

@@ -2,7 +2,15 @@
 
 This edition hosts the dashboard on Netlify and uses Supabase Auth + Postgres for shared, cross-device data. Admins enter `salman11` or `huzefa05`; a Netlify Function privately maps each username to the corresponding Supabase email identity. Only the two Auth user IDs inserted into `app_admins` can read or change the shared dashboard row.
 
-## Before you start .
+## Local review
+
+Use Node.js 22 and Chrome. Run `npm ci` on a fresh checkout, then `npm run preview` and open [the local studio](http://127.0.0.1:4173). The preview starts signed in. It serves fictional records in memory on the loopback interface and replaces the Supabase client and login function locally. Restart the command to reset the records. Use `/?user=login` to inspect sign-in. Enter `studio` and a made-up password in this preview. Never enter real credentials or import a real backup here.
+
+Run `npm test` for data, sync, build and isolated database tests. Run `npm run test:browser` for Chrome workflows and responsive layouts. See [the review notes](REVIEW.md) for the visual checks, release sequence and limitations.
+
+The reference kit, review images and tests stay outside `public/`. Keep the existing Netlify publish path.
+
+## Before you start
 
 - A GitHub account connected to Netlify.
 - A Supabase account.
@@ -32,6 +40,7 @@ Supabase password sign-in uses email or phone, so a private Netlify Function map
 4. Run the full SQL file. It creates one shared JSONB workspace row and Row Level Security policies that allow only the two listed Auth users.
 5. Confirm that `public.app_admins` contains two rows, and `public.app_state` contains one row with `id = 1`.
 6. In **Project Settings → API → Data API**, make sure the `public` schema is exposed so the Supabase client can reach these two tables. Keep the SQL grants and RLS policies in place; do not expose the `auth` schema.
+7. For the updated studio, test `supabase/002_workspace_format.sql` in staging before release. This protects new histories from older tabs. See [release and rollback](REVIEW.md#release-and-rollback).
 
 Keep RLS enabled. The browser receives only Supabase's publishable key; never put a Supabase secret/service-role key in the Netlify variables or frontend. Supabase documents publishable keys as suitable for browser apps only when RLS is enabled and correctly configured. [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 
@@ -67,7 +76,7 @@ After Netlify gives you a `https://...netlify.app` address, open **Supabase → 
 ## 7. Sign in and check shared data
 
 1. Open the Netlify URL and sign in as `salman11` using the first admin’s Supabase password.
-2. Add a test project and wait for the **All changes synced** indicator.
+2. In an isolated staging workspace, add a test project and wait for **All changes saved**.
 3. Open an incognito window or another device, sign in as `huzefa05`, and confirm the same project appears. Updates are refreshed every three seconds.
 4. Sign out on shared computers when finished.
 
@@ -75,8 +84,8 @@ After Netlify gives you a `https://...netlify.app` address, open **Supabase → 
 
 1. Open the old standalone tracker in the browser that contains its saved data.
 2. Click **Full backup** to download `nexgen-creators-backup.json`.
-3. Sign in to the Netlify app and open **Projects → Import JSON backup**.
-4. Confirm the import. It replaces the shared workspace contents, so import before both admins begin using the hosted app.
+3. Sign in to the Netlify app and open **Data tools → Import JSON backup**. On smaller screens, use the account menu.
+4. Inspect the counts, download the current backup, then confirm only if you intend to replace the shared workspace for both admins.
 
 ## What Netlify is hosting
 

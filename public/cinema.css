@@ -1,0 +1,539 @@
+/* A fixed photograph and a separate layer of moving highlights on the water. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  --focus-x: 76%;
+}
+.still {
+  position: absolute;
+  width: max(100%, 240.05cqh);
+  aspect-ratio: 1942 / 809;
+  left: var(--focus-x);
+  top: 50%;
+  translate: calc(-1 * var(--focus-x)) -50%;
+  background: url('graphics/lakeside.webp') center / cover;
+}
+.reflection {
+  position: absolute;
+  /* Only paint the small patch of water that moves. */
+  left: 57%;
+  top: 60%;
+  width: 9%;
+  height: 22%;
+  stroke: #fff2bb;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  mix-blend-mode: overlay;
+  filter: blur(0.45px);
+  fill: none;
+}
+.reflection path {
+  stroke-dasharray: 3 18 8 22 4 9 1 14;
+  animation: shimmer 2.7s ease-in-out infinite alternate;
+}
+.reflection path:nth-child(2) {
+  animation-duration: 1.85s;
+  animation-delay: -1s;
+  stroke-width: 2;
+  stroke-dasharray: 2 13 6 22 11 14;
+}
+.reflection path:nth-child(3) {
+  animation-duration: 3.4s;
+  animation-delay: -2s;
+  stroke-dasharray: 9 18 3 22 1 10;
+}
+@keyframes shimmer {
+  0% {
+    stroke-dashoffset: -12;
+    opacity: 0.12;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.28;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 16;
+    opacity: 0.35;
+  }
+}
+.motion,
+.legend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: #1d192e80;
+  border: 1px solid #ffffff42;
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px #ffffff10,
+    0 4px 12px #15102a0a;
+}
+.motion {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.motion:hover {
+  background: #1d192ee6;
+}
+.motion:focus-visible {
+  outline-color: white;
+}
+.motion .ic:first-child {
+  stroke-width: 3.5;
+}
+.motion .ic:last-child {
+  fill: currentColor;
+}
+body:not([data-paused]) .motion .ic:last-child,
+[data-paused] .motion .ic:first-child {
+  display: none;
+}
+[data-paused] .reflection path,
+body:has(dialog[open]) .reflection path {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .motion,
+  .reflection {
+    display: none;
+  }
+  .reflection path {
+    animation: none;
+  }
+}
+
+/* The banner runs to both edges of main. Its text follows the cards' grid. */
+.hero,
+.signin {
+  position: relative;
+  isolation: isolate;
+  background: var(--side);
+  color: white;
+}
+.hero::before,
+.signin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero::before {
+  background:
+    linear-gradient(90deg, #151228e8, #1c162c9c 32%, #21172a00 62%),
+    linear-gradient(0deg, #120d20aa, transparent 45%);
+}
+.spotlight {
+  --overlap: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-inline: calc(-1 * var(--edge));
+  margin-bottom: calc(-1 * var(--overlap));
+  padding: 40px var(--edge) calc(40px + var(--overlap));
+  min-height: clamp(304px, 26cqw, 416px);
+}
+.spotlight > .motion {
+  align-self: flex-end;
+}
+.heroCopy {
+  min-width: 0;
+  max-width: 52%;
+  text-shadow: 0 2px 8px #180e2f66;
+}
+.byline,
+.meta,
+.meta > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.byline,
+.meta {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.legend {
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 24px;
+  background: #ffffff14;
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.byline .client {
+  font-weight: 550;
+}
+.hero h2 {
+  margin: 16px 0;
+  font-size: clamp(40px, 4.6cqw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  word-spacing: 0.045em;
+  text-wrap: balance;
+}
+.spotlight :is(h2, .client) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.spotlight .client {
+  -webkit-line-clamp: 1;
+}
+.meta {
+  font-weight: 500;
+  color: #f7f5ff;
+  gap: 8px 24px;
+}
+.meta .ic,
+.legend .ic {
+  width: 17px;
+  height: 17px;
+}
+.hero .btn {
+  margin-top: 24px;
+  background: var(--lime);
+  border-color: transparent;
+  box-shadow: 0 4px 16px #14122224;
+  color: var(--side);
+  font-weight: 700;
+  gap: 12px;
+}
+.hero .btn:hover {
+  background: #e8ff9a;
+}
+.sheetCover {
+  padding: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.sheetCover::before {
+  background: linear-gradient(90deg, #151228dc, #1512288a), linear-gradient(0deg, #15122870, transparent);
+}
+.sheetCover .heroCopy {
+  max-width: 100%;
+}
+.sheetCover h2 {
+  font-size: 28px;
+}
+.sheetCover .meta {
+  gap: 8px 16px;
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .spotlight {
+    padding-block: 32px 64px;
+  }
+  .spotlight .heroCopy {
+    max-width: 62%;
+  }
+  .spotlight::before {
+    background: linear-gradient(90deg, #151228ee, #15122895 40%, transparent 64%);
+  }
+  .meta {
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 760px) {
+  .spotlight {
+    --overlap: 24px;
+    min-height: 272px;
+    padding-block: 32px 56px;
+    gap: 8px;
+  }
+  .spotlight .heroCopy {
+    max-width: 78%;
+  }
+  .spotlight .scene {
+    --focus-x: 72%;
+  }
+  .spotlight::before {
+    background:
+      linear-gradient(90deg, #151228ee, #15122888 48%, transparent 81%),
+      linear-gradient(0deg, #151228a0, transparent 68%);
+  }
+  .byline {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .legend {
+    font-size: 10px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .spotlight h2 {
+    font-size: clamp(32px, 8.5vw, 40px);
+  }
+  .meta,
+  .sheetCover .meta {
+    font-size: 12px;
+    gap: 8px 12px;
+  }
+  .meta > span {
+    gap: 5px;
+  }
+  .meta .ic {
+    height: 15px;
+    width: 15px;
+  }
+  .hero .btn {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .spotlight .heroCopy {
+    max-width: calc(100% - 52px);
+  }
+  .spotlight .scene {
+    --focus-x: 68%;
+  }
+  .spotlight::before {
+    background: linear-gradient(90deg, #151228e8, #15122899 52%, transparent 88%);
+  }
+}
+
+/* Sign-in uses the same scene with the camera facing the form. */
+.signin {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(368px, 456px);
+  padding: clamp(32px, 5vw, 96px);
+  gap: 32px;
+}
+.signin .scene {
+  transform: scaleX(-1);
+  --focus-x: 76%;
+}
+.signin::before {
+  background:
+    linear-gradient(0deg, #141024ed, transparent 48%, transparent 75%, #14102475),
+    linear-gradient(90deg, #1410241f, transparent 40%, #16132795);
+}
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+.poster .logo {
+  margin: 0;
+  justify-content: flex-start;
+}
+.poster .logo span {
+  display: block;
+}
+.poster .logo small {
+  color: white;
+}
+#loginMotion {
+  position: absolute;
+  right: 32px;
+  bottom: 24px;
+  line-height: 0;
+}
+.copy {
+  text-shadow: 0 2px 16px #16132766;
+}
+.copy h1 {
+  font-size: clamp(38px, 4.6vw, 88px);
+  letter-spacing: -0.04em;
+  word-spacing: 0.04em;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+.copy em {
+  color: var(--lime);
+  font-style: normal;
+}
+.copy p {
+  color: #f2effc;
+  font-size: 16px;
+}
+.authside {
+  display: grid;
+  align-items: center;
+  padding-block: 48px;
+}
+.authbox {
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid #ffffffce;
+  background: #fffffff2;
+  color: var(--ink);
+  box-shadow:
+    0 24px 64px #130d2540,
+    inset 0 1px white;
+  display: grid;
+  gap: 24px;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .authbox {
+    background: #ffffffdb;
+    backdrop-filter: blur(32px) saturate(115%);
+  }
+}
+.authbox h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
+}
+.authbox label {
+  gap: 8px;
+}
+.authbox input,
+.authbox .btn {
+  min-height: 48px;
+}
+.authbox .muted,
+.authfoot {
+  color: #524f65;
+}
+.pw {
+  position: relative;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+.pw button {
+  position: absolute;
+  right: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--purple);
+  font-weight: 650;
+  text-align: center;
+}
+.pw input {
+  padding-right: 64px;
+}
+.authfoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.authfoot .ic {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 1050px) {
+  .signin {
+    padding: 32px;
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .authbox {
+    padding: 24px;
+  }
+  .signin .scene {
+    --focus-x: 69%;
+  }
+}
+@media (max-width: 760px), (max-width: 1050px) and (orientation: portrait) {
+  .signin {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    padding: 24px 16px;
+    gap: 24px;
+    background: #171424;
+  }
+  .signin .scene {
+    transform: none;
+    height: max(240px, 48%);
+    --focus-x: 74%;
+  }
+  .signin::before {
+    background:
+      linear-gradient(0deg, #171424 52%, transparent 77%), linear-gradient(90deg, #171424c9, #17142412);
+  }
+  .poster,
+  .authside {
+    width: min(100%, 432px);
+    padding: 0;
+  }
+  .poster {
+    position: relative;
+    gap: 32px;
+  }
+  #loginMotion {
+    top: 0;
+    right: 0;
+    bottom: auto;
+  }
+  .poster .logo {
+    font-size: 18px;
+  }
+  .poster .logo svg {
+    width: 32px;
+    height: 32px;
+  }
+  .copy h1 {
+    font-size: clamp(27px, 7.75vw, 36px);
+    margin: 0;
+  }
+  .copy p {
+    display: none;
+  }
+  .authbox {
+    gap: 16px;
+    background: #fffffff2;
+  }
+  .authbox h2 {
+    font-size: 26px;
+  }
+}
+@media (min-width: 640px) and (max-height: 520px) {
+  .signin {
+    padding: 16px;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 336px;
+  }
+  .signin .scene {
+    height: 100%;
+    transform: scaleX(-1);
+    --focus-x: 72%;
+  }
+  .signin::before {
+    background: linear-gradient(0deg, #171424c9, transparent 60%, #17142466);
+  }
+  .poster {
+    position: relative;
+  }
+  #loginMotion {
+    inset: 0 0 auto auto;
+  }
+  .copy h1 {
+    font-size: 30px;
+  }
+  .copy p {
+    display: none;
+  }
+  .authside {
+    padding: 0;
+  }
+  .authbox {
+    padding: 16px 24px;
+    gap: 16px;
+  }
+}
