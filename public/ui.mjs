@@ -78,29 +78,57 @@ export const avatar = (name, index = 0) =>
       .join('')
       .toUpperCase(),
   )}</span>`;
-export const badge = (p) =>
-  `<span class="stage ${stages.includes(p.stage) ? p.stage : ''}">${esc(p.stage)}</span>`;
 export const summary = (p) =>
   `<div class="flex">${thumb(p)}<div><h3>${esc(p.project)}</h3><small>${esc(p.client)} · ${money(balance(p))} outstanding</small></div></div>`;
 export const paymentLabel = (p) =>
   inconsistent(p) ? 'Check receipts' : !paise(p.fee) ? 'No fee' : balance(p) ? money(balance(p)) : 'Paid';
-export function projectRow(p, members) {
-  return btn(
-    'open',
-    `<span class="mini">${thumb(p)}<span class="grow"><span class="truncate pname">${esc(p.project)}</span><small class="truncate">${esc(p.client)}</small></span></span>
- ${badge(p)}<span class="flex owner">${
-   p.ownerId
-     ? avatar(
-         nameOf(members, p.ownerId),
-         members.findIndex((m) => m.id === p.ownerId),
-       )
-     : ''
- }<span class="ownerName">${esc(nameOf(members, p.ownerId))}</span></span>
- <span class="due ${overdue(p) ? 'bad' : ''}">${overdue(p) ? 'Overdue · ' : active(p) ? '<span class="tinylabel">Due </span>' : '<span class="tinylabel">Target </span>'}${dateLabel(p.deadline)}</span>
- <span class="amount ${inconsistent(p) ? 'bad' : balance(p) ? '' : 'good'}">${paymentLabel(p)}${balance(p) ? '<span class="tinylabel"> left</span>' : ''}</span>${icon('next', 'end')}`,
+export const stageButton = (p) =>
+  btn(
+    active(p) ? 'quickStage' : 'reopen',
+    esc(p.stage) + icon('down'),
     p.id,
-    'project',
+    'stage ' + (stages.includes(p.stage) ? p.stage : ''),
+    `aria-haspopup="dialog" aria-label="${active(p) ? 'Change stage' : 'Reopen project'} for ${esc(p.project)} · ${esc(p.stage)}"`,
   );
+export const deadlineButton = (p, css = 'due') =>
+  !active(p)
+    ? `<span class="due"><span class="tinylabel">Target </span>${dateLabel(p.deadline)}</span>`
+    : btn(
+        'quickDate',
+        (overdue(p) ? 'Overdue · ' : '<span class="tinylabel">Due </span>') + dateLabel(p.deadline),
+        p.id,
+        css + (overdue(p) ? ' bad' : ''),
+        `aria-label="Change deadline for ${esc(p.project)} · ${dateLabel(p.deadline)}"`,
+      );
+export function projectRow(p, members, selection) {
+  const owner = nameOf(members, p.ownerId);
+  const label = esc(p.project);
+  const pick =
+    selection && active(p)
+      ? `<input type="checkbox" data-pick="${esc(p.id)}" aria-label="Select ${label}" ${selection.has(p.id) ? 'checked' : ''}>`
+      : '';
+  const name = btn(
+    'open',
+    `${thumb(p)}<span class="grow"><span class="truncate pname">${label}</span><small class="truncate">${esc(p.client)}</small></span>`,
+    p.id,
+    'mini projectName',
+  );
+  const person =
+    (p.ownerId
+      ? avatar(
+          owner,
+          members.findIndex((m) => m.id === p.ownerId),
+        )
+      : '') + `<span class="ownerName">${esc(owner)}</span>`;
+  const amount = paymentLabel(p) + (balance(p) ? '<span class="tinylabel"> left</span>' : '');
+  return `<div class="project" data-id="${esc(p.id)}">
+    <div class="flex firstCell">${pick}${name}</div>
+    ${stageButton(p)}
+    ${active(p) ? btn('quickOwner', person, p.id, 'flex owner', `aria-label="Change owner for ${label} · ${esc(owner)}"`) : `<span class="flex owner">${person}</span>`}
+    ${deadlineButton(p)}
+    ${btn('payment', amount, p.id, 'amount ' + (inconsistent(p) ? 'bad' : balance(p) ? '' : 'good'), `aria-label="Payments for ${label} · ${paymentLabel(p)}"`)}
+    ${btn('projectMenu', icon('more'), p.id, 'rowMenu', `aria-haspopup="dialog" aria-label="More actions for ${label}"`)}
+  </div>`;
 }
 export function hero(event, callSheet = false) {
   const { p, s } = event || {};

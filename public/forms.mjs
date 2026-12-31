@@ -7,7 +7,7 @@ import {
   box,
   artNames,
   thumb,
-  badge,
+  stageButton,
   nameOf,
   shootButton,
   dateLabel,
@@ -35,6 +35,10 @@ import {
   overlaps,
   active,
   inconsistent,
+  pendingReview,
+  readyToDeliver,
+  completedShoots,
+  safeLink,
 } from './model.mjs';
 
 export const memberOptions = (state) => [['', 'Unassigned'], ...state.members.map((m) => [m.id, m.name])];
@@ -84,11 +88,11 @@ export function memberForm(ws, m) {
     },
   );
 }
-export function workForm(ws, w) {
+export function workForm(ws, w, filters = {}) {
   const { members, projects } = ws.state,
     rev = ws.revision;
   if (!members.length) return memberForm(ws);
-  const member = w?.memberId || members[0].id,
+  const member = w?.memberId || find(members, filters.member)?.id || members[0].id,
     type = w?.type || 'Phone shoot';
   const rate = (id, t) => find(members, id)[rates[t]];
   show(
@@ -108,7 +112,7 @@ export function workForm(ws, w) {
           [['', 'Unassigned'], ...projects.map((p) => [p.id, p.project + ' · ' + p.client])],
           true,
         ) +
-        date('Work date', 'date', w?.date || today(), true) +
+        date('Work date', 'date', w?.date || filters.workDate || today(), true) +
         field('Units', 'units', w?.units ?? 1, 'type="number" min="0.25" step="0.25" required') +
         cash('Rate per unit', 'rate', w?.rate ?? rate(member, type)) +
         cash('Amount paid', 'paid', w?.paid) +
@@ -162,22 +166,23 @@ export function markPaid(ws, w) {
 }
 export function projectDetails(ws, p) {
   const c = finances(ws.state),
-    review = p.reviews.at(-1),
     owner = nameOf(ws.state.members, p.ownerId);
   const next =
     p.stage === 'Delivered'
       ? btn('reopen', 'Reopen project', p.id)
-      : p.stage === 'Review' && review?.status === 'Approved'
+      : readyToDeliver(p)
         ? btn('deliver', 'Mark delivered', p.id, 'btn primary')
         : p.stage === 'Shoot' && p.shoots.some((s) => s.status !== 'Done')
           ? ''
           : p.stage === 'Shoot'
             ? btn('advance', 'Move to Edit ' + icon('arrow'), p.id, 'btn primary')
-            : btn('review', p.stage === 'Review' ? 'Review cut' : 'Start review', p.id, 'btn primary');
+            : btn('review', pendingReview(p) ? 'Review cut' : 'Start review', p.id, 'btn primary');
+  const quickDetail = (action, title, value) =>
+    active(p) ? btn(action, detail(title, value), p.id, 'detailEdit') : detail(title, value);
   show(
     p.project,
-    `<div class="row wrap"><div class="flex">${thumb(p)}<b>${esc(p.client)}</b></div>${badge(p)}</div>
- <div class="detail">${detail('Owner', owner)}${detail('Deadline', dateLabel(p.deadline))}${detail('Project fee', money(paise(p.fee)))}${detail('Balance', money(balance(p)))}</div>
+    `<div class="row wrap"><div class="flex">${thumb(p)}<b>${esc(p.client)}</b></div>${stageButton(p)}</div>
+ <div class="detail">${quickDetail('quickOwner', 'Owner', owner)}${quickDetail('quickDate', 'Deadline', dateLabel(p.deadline))}${detail('Project fee', money(paise(p.fee)))}${btn('payment', detail('Balance', money(balance(p))), p.id, 'detailEdit')}</div>
  ${p.shoots.map((s) => shootButton('sheet', p, s, icon('cam') + ' Call sheet · ' + dateLabel(s.date) + ' · ' + timeLabel(s.time) + ' · ' + esc(s.status), 'textbtn')).join('')}
  ${p.notes ? '<p class="hint notes">' + esc(p.notes) + '</p>' : ''}
  <details><summary>Costs and receipts</summary><div class="disclosure">${line('Expenses', money(paise(p.expense)))}${line('Linked earned pay', money(c.labor.get(p.id)))}${line('Project net', money(c.net(p)), 'total')}${line('Received', money(received(p)))}</div></details>
@@ -192,8 +197,9 @@ export function stageForm(ws, p, action) {
     reopen: ['Reopen project', 'Edit'],
     deliver: ['Mark delivered', 'Delivered'],
   }[action];
-  if (action === 'deliver' && p.reviews.at(-1)?.status !== 'Approved') return;
+  if (action === 'deliver' && !readyToDeliver(p)) return;
   show(label, summary(p) + `<p>Change the production stage to ${stage}?</p>`, {
+    quick: true,
     label,
     onSubmit: () =>
       commit('projects', p, transition(p, p.shoots, stage, action === 'reopen'), rev, 'Stage updated'),
@@ -214,6 +220,22 @@ export async function checkSlot(ws, p, s) {
     )
   );
 }
+export function startVersion(p, { version, link, due, ownerId }) {
+  if (link && !safeLink(link)) throw new Invalid('link', 'Use an HTTP or HTTPS review link.');
+  if (p.reviews.some((v) => v.version === version.trim()))
+    throw new Invalid('version', 'Choose a new version label.');
+  const v = {
+    version: version.trim(),
+    link,
+    due,
+    ownerId,
+    id: uid(),
+    status: 'Pending',
+    comments: [],
+    createdAt: now(),
+  };
+  return { ...p, stage: 'Review', reviews: [...p.reviews, v] };
+}
 export function projectForm(ws, p, day = '') {
   const rev = ws.revision,
     first = p?.shoots[0],
@@ -227,7 +249,14 @@ export function projectForm(ws, p, day = '') {
           field('Duration (minutes)', 'duration', first?.duration, 'type="number" min="1" max="1440"') +
           field('Location', 'location', first?.location, '', true),
       );
-  const available = locked ? ['Delivered'] : p ? stages.filter((s) => s !== 'Delivered') : stages;
+  const available = locked
+    ? ['Delivered']
+    : pendingReview(p)
+      ? ['Review']
+      : p
+        ? stages.filter((s) => s !== 'Delivered')
+        : stages;
+  const startCut = !locked && p?.stage !== 'Review';
   show(
     p ? 'Edit project' : 'New project',
     fields(
@@ -243,6 +272,21 @@ export function projectForm(ws, p, day = '') {
           artNames.map((name, i) => [i, name]),
         ),
     ) +
+      (pendingReview(p)
+        ? box('Review pending', 'Use Review cut to approve this version or request changes.')
+        : '') +
+      (startCut
+        ? `<fieldset class="reviewStart" hidden disabled><legend>Start review</legend>
+        ${fields(
+          field('Version', 'version', 'V' + ((p?.reviews.length || 0) + 1), 'required') +
+            field('Review link', 'link', '', 'type="url" placeholder="https://"'),
+        )}
+        <small>The owner and deadline above will be used for this version.</small></fieldset>`
+        : '') +
+      (p && !locked && p.stage !== 'Shoot'
+        ? `<div id="reshoot" hidden>${date('Additional shoot date', 'reshootDate', '')}
+        <small>All shoots are complete. Schedule a new date to resume production.</small></div>`
+        : '') +
       (locked
         ? box('Delivered', 'Reopen this project to make production changes.')
         : `<h3>${p?.shoots.length > 1 ? 'First shoot' : 'Production'}</h3>${production}<small id="postpone" hidden>Choose a new date when available. Use Scheduled to confirm the new booking.</small>`) +
@@ -273,10 +317,21 @@ export function projectForm(ws, p, day = '') {
         : null,
       bind: (form) => {
         if (locked) return;
-        const { shootStatus } = form.elements;
-        shootStatus.onchange = () =>
-          (form.querySelector('#postpone').hidden = shootStatus.value !== 'Postponed');
-        shootStatus.onchange();
+        const { shootStatus, stage, shootDate } = form.elements;
+        const review = form.querySelector('.reviewStart');
+        const reshoot = form.querySelector('#reshoot');
+        function syncStage() {
+          form.querySelector('#postpone').hidden = shootStatus.value !== 'Postponed';
+          if (review) review.hidden = review.disabled = stage.value !== 'Review';
+          if (reshoot) {
+            const shots = p.shoots.slice(1);
+            if (shootDate.value) shots.push({ status: shootStatus.value });
+            reshoot.hidden = stage.value !== 'Shoot' || !completedShoots(shots);
+            form.elements.reshootDate.required = !reshoot.hidden;
+          }
+        }
+        stage.onchange = shootStatus.onchange = shootDate.onchange = syncStage;
+        syncStage();
       },
       onSubmit: async (d) => {
         const base = p || upgrade({ id: uid(), createdAt: now(), paid: 0 });
@@ -332,7 +387,11 @@ export function projectForm(ws, p, day = '') {
         }
         if (p && p.stage === 'Review' && p.reviews.at(-1)?.status === 'Pending' && d.stage !== 'Review')
           throw new Invalid('stage', 'Use Request changes to finish this review first.');
-        return commit('projects', p, transition(row, shots, d.stage), rev, 'Project saved');
+        if (d.stage === 'Shoot' && p && p.stage !== 'Shoot' && completedShoots(shots) && d.reshootDate)
+          shots.push({ id: uid(), status: 'Scheduled', date: d.reshootDate, crew: [] });
+        let draft = transition(row, shots, d.stage);
+        if (startCut && d.stage === 'Review') draft = startVersion(draft, { ...d, due: d.deadline });
+        return commit('projects', p, draft, rev, 'Project saved');
       },
     },
   );

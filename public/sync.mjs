@@ -9,6 +9,10 @@ import {
   rates,
   paise,
   rupees,
+  active,
+  completedShoots,
+  pendingReview,
+  readyToDeliver,
 } from './model.mjs';
 
 // JSONB does not preserve the key order of objects.
@@ -30,7 +34,7 @@ export class Conflict extends Error {
 export function change(kind, base, draft, revision) {
   const op = structuredClone({ kind, base, draft, revision, token: uid(), choices: {} });
   // HTML form controls return strings. Compare numeric values with stored numbers.
-  if (draft && kind !== 'restore') {
+  if (draft && kind !== 'restore' && kind !== 'quick') {
     const amounts = {
       projects: ['fee', 'expense'],
       workLogs: ['rate', 'paid'],
@@ -124,8 +128,47 @@ function merge(op, latest) {
     throw new Conflict('This job was delivered. Reopen it first.');
   return result;
 }
+// Apply only the chosen field. A stale selection must never partially update a batch
+// or undo a newer edit by another admin.
+function quickChange(state, { base, draft: { field, values, undo } }) {
+  if (!['stage', 'ownerId', 'deadline'].includes(field) || base.length !== values.length)
+    throw new Invalid('selection', 'Choose a valid project update.');
+  const projects = new Map(state.projects.map((p) => [p.id, p]));
+  for (const [i, before] of base.entries()) {
+    const p = projects.get(before.id);
+    if (
+      !p ||
+      !active(p) ||
+      p[field] !== before[field] ||
+      (field !== 'deadline' && !equal(p.shoots, before.shoots)) ||
+      (field === 'stage' && !equal(p.reviews, before.reviews))
+    ) {
+      throw new Invalid(
+        'selection',
+        `${before.project} changed. Close this window and check the latest details.`,
+      );
+    }
+    const value = values[i];
+    if (field === 'stage') {
+      if (pendingReview(p)) throw new Invalid('stage', `Finish the pending review for ${p.project} first.`);
+      if (value === 'Shoot' && completedShoots(p.shoots))
+        throw new Invalid('stage', `Schedule another shoot for ${p.project} first.`);
+      if (
+        !['Edit', 'Shoot'].includes(value) &&
+        !(undo && value === 'Review' && p.reviews.at(-1)?.status === 'Approved')
+      )
+        throw new Invalid('stage', 'Review and delivery require an individual decision.');
+    }
+    const row = structuredClone(p);
+    row[field] = value;
+    validateRow('projects', row, state, inconsistent(p));
+    projects.set(row.id, row);
+  }
+  return { ...state, projects: [...projects.values()] };
+}
 export function applyChange(state, revision, op) {
   const { base, draft, kind } = op;
+  if (kind === 'quick') return quickChange(state, op);
   if (kind === 'restore') {
     if (revision !== op.revision)
       throw new Conflict('Workspace changed. Close this preview and check the backup again.');
@@ -162,6 +205,27 @@ export function applyChange(state, revision, op) {
     let row = base ? merge(op, latest) : structuredClone(draft);
     if (kind === 'projects') {
       row = projectFields(row);
+      if (latest && base && (draft.stage !== base.stage || !equal(base.reviews, draft.reviews))) {
+        // Other admins can add comments while the same cut is still pending.
+        const current = latest.reviews.at(-1);
+        const original = base.reviews.at(-1);
+        if (
+          latest.stage !== base.stage ||
+          current?.id !== original?.id ||
+          current?.status !== original?.status
+        ) {
+          if (row.stage !== latest.stage || !equal(row.reviews, latest.reviews))
+            throw new Invalid('stage', 'The stage or review changed. Reopen this project to continue.');
+        }
+        if (row.stage === 'Shoot' && latest.stage !== 'Shoot' && completedShoots(row.shoots))
+          throw new Invalid('stage', 'All shoots are complete. Schedule another shoot to return to Shoot.');
+        if (row.stage === 'Delivered' && latest.stage !== 'Delivered' && !readyToDeliver(latest))
+          throw new Invalid('stage', 'Approve the latest cut before delivery.');
+        if (row.stage !== 'Review' && pendingReview(row))
+          throw new Invalid('stage', 'Finish the pending review first.');
+        if (row.stage === 'Review' && latest.stage !== 'Review' && !pendingReview(row))
+          throw new Invalid('stage', 'Start a review for this version first.');
+      }
       if (latest?.stage === 'Delivered' && base.stage !== 'Delivered' && !equal(row.shoots, latest.shoots))
         throw new Conflict('This project has been delivered. Reopen before editing shoots.');
     }

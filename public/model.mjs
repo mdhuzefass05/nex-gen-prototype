@@ -90,10 +90,17 @@ export function projectFields(p) {
   const first = p.shoots[0];
   return { ...p, paid: rupees(received(p)), shootDate: first?.date || '', shootStatus: first?.status || '' };
 }
+export const completedShoots = (shots) => shots.length > 0 && shots.every((s) => s.status === 'Done');
+export const pendingReview = (p) => p?.reviews.at(-1)?.status === 'Pending';
+export const readyToDeliver = (p) => p.stage === 'Review' && p.reviews.at(-1)?.status === 'Approved';
 export function transition(p, shots, stage = p.stage, reopen = false) {
   if (p.stage === 'Delivered' && !reopen && stage !== 'Delivered')
     throw Error('Reopen this delivered project first.');
-  if (stage === 'Shoot' && shots.length && shots.every((s) => s.status === 'Done')) stage = 'Edit';
+  if (stage === 'Shoot' && completedShoots(shots)) {
+    if (p.stage && p.stage !== 'Shoot')
+      throw new Invalid('stage', 'All shoots are complete. Schedule another shoot to return to Shoot.');
+    stage = 'Edit';
+  }
   return projectFields({ ...p, stage, shoots: shots });
 }
 export function events(projects) {

@@ -148,7 +148,7 @@ button.metric:is(:hover, :focus-visible) {
   gap: 3px;
   margin-block: 16px;
 }
-.stageBar span,
+.stageBar button,
 .stageKey span::before {
   background: var(--swatch);
 }
@@ -167,6 +167,18 @@ button.metric:is(:hover, :focus-visible) {
 .stageKey b {
   color: var(--ink);
 }
+.stageBar button:hover {
+  filter: brightness(0.85);
+}
+.stageLink {
+  padding-block: 8px;
+  margin-block: -8px;
+  border-radius: 6px;
+}
+.stageLink:hover {
+  color: var(--purple);
+  text-decoration: underline;
+}
 .stageKey span::before {
   content: '';
   border-radius: 50%;
@@ -174,7 +186,7 @@ button.metric:is(:hover, :focus-visible) {
   height: 8px;
 }
 .overviewGrid :is(.tablehead, .project) {
-  grid-template-columns: minmax(184px, 1.9fr) 0.8fr 1.25fr 1.1fr 0.8fr 16px;
+  grid-template-columns: minmax(184px, 1.9fr) 90px 1.25fr 1.1fr 0.8fr 20px;
   column-gap: 12px;
 }
 .overviewGrid .project .truncate {
@@ -182,13 +194,9 @@ button.metric:is(:hover, :focus-visible) {
 }
 @container (width < 736px) {
   .overviewGrid :is(.tablehead, .project) {
-    grid-template-columns: minmax(168px, 1.85fr) 80px 1.15fr 1.15fr 0.8fr;
+    grid-template-columns: minmax(164px, 1.85fr) 88px 1.15fr 1.15fr 0.8fr 20px;
     column-gap: 8px;
     padding-inline: 16px;
-  }
-  .overviewGrid .project .end,
-  .overviewGrid .tablehead span:last-child {
-    display: none;
   }
   .overviewGrid .project .thumb {
     width: 44px;
@@ -197,7 +205,7 @@ button.metric:is(:hover, :focus-visible) {
 }
 @container (width < 664px) {
   .overviewGrid :is(.tablehead, .project) {
-    grid-template-columns: minmax(164px, 1.8fr) 76px 0.95fr 1.2fr 0.8fr;
+    grid-template-columns: minmax(148px, 1.8fr) 88px 0.95fr 1.2fr 0.8fr 20px;
   }
   .overviewGrid .project .avatar {
     display: none;
@@ -205,7 +213,7 @@ button.metric:is(:hover, :focus-visible) {
 }
 @container (width < 576px) {
   .overviewGrid :is(.tablehead, .project) {
-    grid-template-columns: minmax(144px, 1.8fr) 76px minmax(108px, 1.1fr) 0.75fr;
+    grid-template-columns: minmax(136px, 1.8fr) 88px 1.1fr 0.8fr 20px;
   }
   .overviewGrid :is(.owner, .own) {
     display: none;
@@ -231,11 +239,7 @@ button.metric:is(:hover, :focus-visible) {
     grid-row: auto;
   }
   .overviewGrid :is(.tablehead, .project) {
-    grid-template-columns: minmax(164px, 1.8fr) 1fr 1fr 1fr;
-  }
-  .overviewGrid .project .end,
-  .overviewGrid .tablehead span:last-child {
-    display: none;
+    grid-template-columns: minmax(164px, 1.8fr) 1fr 1fr 1fr 20px;
   }
 }
 @media (max-width: 900px) {
@@ -270,9 +274,6 @@ button.metric:is(:hover, :focus-visible) {
     gap: 4px;
     border-radius: 12px;
     padding-inline: 16px;
-  }
-  .overviewGrid .project {
-    grid-template-columns: minmax(0, 1fr) minmax(76px, 40%);
   }
 }
 @media (max-width: 365px) {
@@ -450,13 +451,7 @@ dialog .nav.active:after {
 dialog .nav:hover {
   color: var(--purple);
 }
-#results .project {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  padding-inline: 4px;
-}
-#results .owner,
-#results .end {
+#results .owner {
   display: none;
 }
 #formError {
@@ -654,6 +649,246 @@ dialog .nav:hover {
   }
   dialog {
     max-height: 96dvh;
+  }
+}
+/* The project title opens the row. Field buttons remain independent tab stops. */
+.project,
+.splitRow {
+  position: relative;
+  isolation: isolate;
+}
+.projectName,
+.rowMain {
+  flex: 1;
+  gap: 12px;
+}
+.projectName::after,
+.rowMain::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+.project > button,
+.firstCell input,
+.splitRow > button:not(.rowMain) {
+  position: relative;
+  z-index: 1;
+}
+.firstCell input {
+  flex: none;
+  cursor: pointer;
+}
+.project:has(input:checked) {
+  background: #f5f2ff;
+}
+.project:has(input) .thumb {
+  display: none;
+}
+.project button:not(.stage),
+.splitRow .due,
+.detailEdit {
+  min-height: 40px;
+  border-radius: 8px;
+}
+.rowMenu {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 32px;
+  color: var(--muted);
+}
+.rowMenu:hover,
+.smalltab:hover {
+  color: var(--purple);
+  background: var(--lilac);
+}
+button:is(.due, .amount, .owner, .detailEdit):hover {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button.stage {
+  position: relative;
+  padding: 6px 8px;
+  gap: 4px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+button.stage::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+button.stage .ic {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.3;
+}
+button.stage:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.bulk {
+  background: #f6f4ff;
+  padding: 8px var(--panel);
+  gap: 8px;
+}
+.reviewStart {
+  margin: 0;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.reviewStart legend {
+  font-weight: 700;
+  padding-inline: 4px;
+}
+.reviewStart small,
+#bulkValue .noticebox {
+  display: block;
+  margin-top: 8px;
+}
+#notice:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+}
+#notice button {
+  font-weight: 700;
+  color: var(--lime);
+  padding: 4px;
+}
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 6px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #dad7eb;
+  box-shadow: 0 2px #e7e4f2;
+  font: 600 13px var(--display);
+}
+.quickDialog {
+  width: min(424px, calc(100vw - 32px));
+}
+.quickDialog .inner,
+.quickDialog .formbody {
+  gap: 16px;
+}
+.quickDialog .inner {
+  padding-top: 16px;
+}
+.quickDialog .formbody > .flex:first-child {
+  gap: 12px;
+}
+.quickChoices {
+  display: grid;
+  gap: 4px;
+}
+.quickChoice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 48px;
+  font-weight: 550;
+}
+.quickChoice small {
+  font-weight: 400;
+  display: block;
+  margin-top: 2px;
+}
+.quickChoice > .ic {
+  color: var(--muted);
+}
+.quickChoice[aria-current],
+.quickChoice[aria-current] > .ic {
+  background: #f2eeff;
+  color: #5634c5;
+}
+.quickChoice:enabled:hover {
+  background: var(--lilac);
+}
+.quickChoice:disabled {
+  opacity: 0.78;
+  color: var(--muted);
+}
+.stageDot {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--purple);
+}
+.stageDot.Edit {
+  background: #357ad9;
+}
+.stageDot.Review {
+  background: #e59a20;
+}
+.stageDot.Delivered {
+  background: #169267;
+}
+#results .project {
+  grid-template-columns: minmax(0, 1fr) 34% 32px;
+  gap: 4px 8px;
+  padding: 12px 4px;
+}
+#results .stage {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  .project,
+  .overviewGrid .project {
+    grid-template-columns: minmax(0, 1fr) 34% 32px;
+    gap: 4px 8px;
+    padding-block: 12px 8px;
+  }
+  .project .stage {
+    grid-column: 2 / -1;
+    justify-self: end;
+  }
+  .project .rowMenu {
+    width: 40px;
+  }
+  .simple button.stage {
+    max-width: none;
+    flex: none;
+    font-size: 11px;
+  }
+  .quickDialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: 24px 24px 0 0;
+  }
+  .quickDialog .dialoghead {
+    padding: 16px 24px;
+  }
+  .quickDialog .inner {
+    padding: 16px 20px 24px;
+  }
+  .paneltitle h2 .textbtn {
+    min-height: 40px;
+  }
+}
+@media (max-width: 390px) {
+  #results .thumb,
+  .splitRow .end {
+    display: none;
+  }
+  .projectName {
+    gap: 4px;
+  }
+  .project .pname {
+    font-size: 13px;
   }
 }
 @media print {

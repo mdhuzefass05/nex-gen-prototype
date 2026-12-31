@@ -14,7 +14,7 @@ import {
   count,
 } from './ui.mjs';
 import { fields, field, area, date, cash, select, commit, show } from './dialog.mjs';
-import { checkSlot, memberOptions, projectForm } from './forms.mjs';
+import { checkSlot, memberOptions, projectForm, startVersion } from './forms.mjs';
 import {
   active,
   today,
@@ -52,12 +52,12 @@ function book(ws, day) {
     ),
     {
       label: 'Continue',
-      extra: btn('new', 'New project', '', 'textbtn'),
+      extra: btn('newOnDay', 'New project', '', 'textbtn'),
       onSubmit: (d) => shootForm(ws, find(list, d.project), null, d.date),
     },
   );
 }
-function shootForm(ws, p, s, day) {
+function shootForm(ws, p, s, day, reshoot = false) {
   if (!active(p)) return;
   const rev = ws.revision,
     members = ws.state.members;
@@ -68,8 +68,14 @@ function shootForm(ws, p, s, day) {
     )
     .join('');
   show(
-    s ? 'Edit shoot' : 'Schedule a shoot',
+    reshoot ? 'Return to Shoot' : s ? 'Edit shoot' : 'Schedule a shoot',
     summary(p) +
+      (reshoot
+        ? box(
+            'All shoots are complete',
+            'Schedule a new shoot to move this project back to Shoot. Earlier call sheets stay in history.',
+          )
+        : '') +
       fields(
         date('Shoot date', 'date', s?.date || day || today(), true) +
           field('Start time', 'time', s?.time, 'type="time"') +
@@ -113,7 +119,13 @@ function shootForm(ws, p, s, day) {
           shoots: s ? p.shoots.map((t) => (t.id === s.id ? shot : t)) : [...p.shoots, shot],
         };
         if (await checkSlot(ws, row, shot))
-          return commit('projects', p, projectFields(row), rev, 'Shoot saved');
+          return commit(
+            'projects',
+            p,
+            reshoot ? transition(row, row.shoots, 'Shoot') : projectFields(row),
+            rev,
+            reshoot ? 'Shoot scheduled and stage updated' : 'Shoot saved',
+          );
       },
     },
   );
@@ -142,6 +154,7 @@ function outcome(ws, p, s) {
       '<div class="hint">Choose Postponed and enter a new date to reschedule. Leave the date blank to keep this shoot on hold.</div>',
     {
       label: 'Save outcome',
+      quick: true,
       bind: (form) => {
         const { status, newDate } = form.elements;
         status.onchange = () => (newDate.closest('label').hidden = status.value !== 'Postponed');
@@ -303,7 +316,7 @@ function version(v, members) {
  ${v.link && safeLink(v.link) ? `<a href="${esc(v.link)}" target="_blank" rel="noopener noreferrer">Open review link ↗</a>` : ''}
  ${v.comments.length ? comments(v) : '<p>' + esc(v.feedback) + '</p>'}</article>`;
 }
-function review(ws, p, user) {
+function review(ws, p, user, requestChanges = false) {
   const rev = ws.revision,
     last = p.reviews.at(-1);
   if (last?.status === 'Pending') {
@@ -316,7 +329,7 @@ function review(ws, p, user) {
       `<div class="reviewGrid"><section class="stack"><div><h3>${esc(p.project)} · ${esc(last.version)}</h3><small>${esc(p.client)} · ${esc(nameOf(ws.state.members, last.ownerId))}</small></div>
  <div class="film">${cover(p)}${link}</div>
  ${line('Approval due', dateLabel(last.due))}
- ${select('Decision', 'decision', 'Pending', [
+ ${select('Decision', 'decision', requestChanges ? 'Changes requested' : 'Pending', [
    ['Pending', 'Keep pending'],
    ['Changes requested', 'Request changes'],
    ['Approved', 'Approve cut'],
@@ -381,26 +394,7 @@ function review(ws, p, user) {
         ),
       {
         label: 'Start review',
-        onSubmit: (d) => {
-          if (d.link && !safeLink(d.link)) throw new Invalid('link', 'Use an HTTP or HTTPS review link.');
-          if (p.reviews.some((v) => v.version === d.version.trim()))
-            throw new Invalid('version', 'Choose a new version label.');
-          const v = {
-            ...d,
-            version: d.version.trim(),
-            id: uid(),
-            status: 'Pending',
-            comments: [],
-            createdAt: stamp(),
-          };
-          return commit(
-            'projects',
-            p,
-            { ...p, stage: 'Review', reviews: [...p.reviews, v] },
-            rev,
-            'Review started',
-          );
-        },
+        onSubmit: (d) => commit('projects', p, startVersion(p, d), rev, 'Review started'),
       },
     );
   }
@@ -416,6 +410,8 @@ export function workflow(ws, action, p, entryId, user) {
       return window.print();
     case 'shoot':
       return shootForm(ws, p, shot);
+    case 'reshoot':
+      return shootForm(ws, p, null, today(), true);
     case 'outcome':
       return outcome(ws, p, shot);
     case 'payment':
@@ -428,6 +424,8 @@ export function workflow(ws, action, p, entryId, user) {
       return followUp(ws, p);
     case 'review':
       return review(ws, p, user);
+    case 'requestChanges':
+      return review(ws, p, user, true);
     case 'history':
       return show(
         'Review history',

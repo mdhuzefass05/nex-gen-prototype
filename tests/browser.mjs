@@ -14,7 +14,10 @@ async function tab(path = '') {
   return p;
 }
 const button = (p, action, id) =>
-  p.locator(`[data-action="${action}"]${id === undefined ? '' : '[data-id="' + id + '"]'}:visible`).first();
+  p
+    .locator('body:not(:has(dialog[open])) #appShell, #dlg[open]')
+    .locator(`[data-action="${action}"]${id === undefined ? '' : '[data-id="' + id + '"]'}:visible`)
+    .first();
 const press = (p, ...args) => button(p, ...args).click();
 const el = (p, key) => p.locator(`#dlg [name="${key}"]`);
 const fill = async (p, fields) => {
@@ -74,6 +77,147 @@ async function checkMotion(p, selector) {
 async function download(p, action) {
   const [file] = await Promise.all([p.waitForEvent('download'), press(p, action)]);
   return readFileSync(await file.path(), 'utf8');
+}
+async function checkQuickEdits() {
+  db.payload = seed();
+  db.revision++;
+  const p = await tab();
+  const choose = (label) => modal(p).locator('.quickChoice b').filter({ hasText: label }).first().click();
+  const dismiss = async () => {
+    await p.keyboard.press('Escape');
+    await closed(p);
+  };
+  const undo = async () => {
+    await p.click('#notice button');
+    await p.waitForFunction(() => document.querySelector('#notice').textContent === 'Update undone');
+  };
+  await button(p, 'open', 'p0').focus();
+  await p.keyboard.press('s');
+  assert.equal(await p.innerText('#heading'), 'Change stage');
+  assert.equal(await modal(p).locator('[data-choice="3"]').isDisabled(), true);
+  await shot(p, 'desktop-stage');
+  await p.keyboard.press('ArrowDown');
+  await p.keyboard.press('Enter');
+  await closed(p);
+  assert.equal(record('p0').stage, 'Edit');
+  await undo();
+  assert.equal(record('p0').stage, 'Shoot');
+  await press(p, 'quickOwner', 'p0');
+  await choose('Asha Rao');
+  await closed(p);
+  assert.equal(record('p0').ownerId, 'm0');
+  await undo();
+  await press(p, 'quickDate', 'p1');
+  await p.click('[data-days="7"]');
+  await p.keyboard.press('Control+Enter');
+  await closed(p);
+  assert.equal(record('p1').deadline, '2027-01-05');
+  await undo();
+  await p.click('.project[data-id=p1] .amount');
+  assert.equal(await p.innerText('#heading'), 'Project payments');
+  await dismiss();
+  await p.click('.stageKey .Edit');
+  assert.equal(await p.locator('.project').count(), 2);
+  await press(p, 'selectProjects');
+  await p.check('#pickAll');
+  assert.equal(await p.locator('[data-pick]:checked').count(), 2);
+  await press(p, 'bulk');
+  await el(p, 'value').selectOption('m2');
+  await save(p);
+  assert.deepEqual([record('p1').ownerId, record('p3').ownerId], ['m2', 'm2']);
+  await undo();
+  assert.deepEqual([record('p1').ownerId, record('p3').ownerId], ['m0', 'm3']);
+  const deadlines = () => [record('p1').deadline, record('p3').deadline];
+  const originalDeadlines = deadlines();
+  await press(p, 'bulk');
+  await el(p, 'field').selectOption('deadline');
+  await fill(p, { value: '2027-01-11' });
+  await save(p);
+  assert.deepEqual(deadlines(), ['2027-01-11', '2027-01-11']);
+  await undo();
+  assert.deepEqual(deadlines(), originalDeadlines);
+  await press(p, 'bulk');
+  await el(p, 'field').selectOption('stage');
+  await el(p, 'value').selectOption('Shoot');
+  await submit(p);
+  await p
+    .locator('#formError')
+    .getByText(/Schedule another shoot/)
+    .waitFor();
+  assert.deepEqual([record('p1').stage, record('p3').stage], ['Edit', 'Edit']);
+  await p.keyboard.press('Escape');
+  await p.click('#confirm button:last-child');
+  await closed(p);
+  await press(p, 'selectProjects');
+  await press(p, 'stage', 'All');
+  await press(p, 'quickStage', 'p1');
+  await choose(/^Review/);
+  await save(p);
+  assert.equal(record('p1').reviews[0].status, 'Pending');
+  await press(p, 'quickStage', 'p1');
+  await choose(/^Edit/);
+  assert.equal(await el(p, 'decision').inputValue(), 'Changes requested');
+  await fill(p, { feedback: 'Try another cut' });
+  await save(p);
+  assert.equal(record('p1').stage, 'Edit');
+  await press(p, 'quickStage', 'p1');
+  await choose(/^Shoot/);
+  assert.equal(await p.innerText('#heading'), 'Return to Shoot');
+  await save(p);
+  assert.equal(record('p1').stage, 'Shoot');
+  assert.deepEqual(
+    record('p1').shoots.map((s) => s.status),
+    ['Done', 'Scheduled'],
+  );
+  await press(p, 'projectMenu', 'p3');
+  await press(p, 'edit');
+  await el(p, 'stage').selectOption('Review');
+  await save(p);
+  assert.equal(record('p3').reviews[0].status, 'Pending');
+  await nav(p, 'agenda');
+  await press(p, 'outcome', 'p0');
+  await el(p, 'status').selectOption('Done');
+  await save(p);
+  assert.equal(record('p0').stage, 'Edit');
+  await press(p, 'schedule', 'Month');
+  await press(p, 'book', '2026-12-31');
+  await press(p, 'newOnDay');
+  assert.equal(await el(p, 'shootDate').inputValue(), '2026-12-31');
+  await dismiss();
+  await nav(p, 'crew');
+  await press(p, 'team', 'Payouts');
+  await p.selectOption('#member', 'm3');
+  await p.fill('#workDate', '2026-12-18');
+  await press(p, 'work');
+  assert.equal(await el(p, 'memberId').inputValue(), 'm3');
+  assert.equal(await el(p, 'date').inputValue(), '2026-12-18');
+  await dismiss();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await nav(p, 'projects');
+  await press(p, 'quickStage', 'p0');
+  await checkLayout(p, 'stage sheet');
+  const rect = await modal(p).boundingBox();
+  assert.equal(Math.round(rect.y + rect.height), 844);
+  await shot(p, 'phone-stage');
+  await dismiss();
+  await p.click('#mobileSearch');
+  await p.fill('#query', 'Golden Hour');
+  await press(p, 'quickStage', 'p0');
+  await choose(/^Review/);
+  await save(p);
+  await press(p, 'quickStage', 'p0');
+  await choose(/^Review/);
+  await el(p, 'decision').selectOption('Approved');
+  await save(p);
+  await press(p, 'quickStage', 'p0');
+  await choose(/^Delivered/);
+  assert.equal(record('p0').stage, 'Review');
+  await save(p);
+  assert.equal(record('p0').stage, 'Delivered');
+  await p.close();
+  console.log(
+    'PASS direct edits, undo, bulk assignment, review, reshoot, date and work defaults, mobile and search',
+  );
 }
 try {
   console.log('Chrome', browser.version());
@@ -295,6 +439,7 @@ try {
     await p.close();
     await b.close();
     console.log('PASS logout, login rejection, re-login and expiry');
+    await checkQuickEdits();
   }
   if (process.argv[2] !== 'flows') {
     db.payload = seed();

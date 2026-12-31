@@ -110,6 +110,75 @@ function fake() {
   };
   return { row, db };
 }
+test('Quick edits and undo preserve unrelated payments and reject stale batches as a whole', () => {
+  const state = data();
+  const [first, second] = state.projects;
+  const edit = change('quick', [first, second], { field: 'ownerId', values: ['m2', 'm2'] }, 1);
+  const concurrent = structuredClone(state);
+  const paid = concurrent.projects[0];
+  paid.receipts[0].amount = paid.paid = 45000;
+  const saved = applyChange(concurrent, 2, edit);
+  assert.deepEqual(
+    saved.projects.slice(0, 2).map((p) => p.ownerId),
+    ['m2', 'm2'],
+  );
+  assert.equal(saved.projects[0].paid, 45000);
+  const undo = change(
+    'quick',
+    saved.projects.slice(0, 2),
+    { field: 'ownerId', values: [first.ownerId, second.ownerId], undo: true },
+    3,
+  );
+  const restored = applyChange(saved, 3, undo);
+  assert.deepEqual(restored.projects, concurrent.projects);
+  saved.projects[1].ownerId = 'm3';
+  assert.throws(() => applyChange(saved, 4, undo), /changed/);
+  assert.equal(saved.projects[0].ownerId, 'm2');
+  assert.equal(saved.projects[1].ownerId, 'm3');
+});
+test('Quick stage updates preserve pending reviews, approvals and completed shoots', () => {
+  const state = data();
+  const [shoot, edit, review, , delivered] = state.projects;
+  const move = (p, stage) =>
+    applyChange(state, 1, change('quick', [p], { field: 'stage', values: [stage] }, 1));
+  assert.equal(move(shoot, 'Edit').projects[0].stage, 'Edit');
+  assert.throws(() => move(edit, 'Shoot'), /Schedule/);
+  assert.throws(() => transition(edit, edit.shoots, 'Shoot'), /Schedule/);
+  assert.throws(() => move(edit, 'Review'), /individual/);
+  assert.throws(() => move(edit, 'Delivered'), /individual/);
+  assert.throws(() => move(delivered, 'Edit'), /changed/);
+  review.reviews.push({ id: 'v1', version: 'V1', status: 'Pending', comments: [] });
+  assert.throws(() => move(review, 'Edit'), /pending review/);
+  const stale = change('projects', review, { ...review, stage: 'Delivered' }, 1);
+  assert.throws(() => applyChange(state, 1, stale), /Approve/);
+});
+test('Concurrent comments merge on the same pending cut and stale comments stop after approval', () => {
+  const state = data();
+  const base = state.projects[2];
+  const cut = { id: 'v1', version: 'V1', status: 'Pending', comments: [] };
+  base.reviews = [cut];
+  const at = '2026-12-29T00:00:00.000Z';
+  const comment = (id) =>
+    change('projects', base, { ...base, reviews: [{ ...cut, comments: [{ id, text: id, at }] }] }, 1);
+  const first = applyChange(state, 1, comment('A'));
+  const both = applyChange(first, 2, comment('B'));
+  assert.deepEqual(
+    both.projects[2].reviews[0].comments.map((c) => c.id),
+    ['A', 'B'],
+  );
+  const approve = change(
+    'projects',
+    base,
+    {
+      ...base,
+      reviews: [{ ...cut, status: 'Approved', decidedAt: at }],
+    },
+    1,
+  );
+  const approved = applyChange(both, 3, approve);
+  assert.equal(approved.projects[2].reviews[0].comments.length, 2);
+  assert.throws(() => applyChange(approved, 4, comment('C')), /stage or review changed/);
+});
 test('Queued edits retain a competing payment and resolve conflicting fields explicitly', async () => {
   const { row, db } = fake(),
     a = new Workspace(db),

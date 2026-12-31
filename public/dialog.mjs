@@ -26,10 +26,21 @@ let submit,
   locked = false,
   workspace,
   noticeTimer;
-export function notice(text) {
+export function notice(text, undo) {
   clearTimeout(noticeTimer);
-  $('#notice').textContent = text;
-  noticeTimer = setTimeout(() => ($('#notice').textContent = ''), 3500);
+  const toast = $('#notice');
+  toast.textContent = text;
+  if (undo) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Undo';
+    button.onclick = () => {
+      toast.replaceChildren();
+      undo();
+    };
+    toast.append(button);
+  }
+  noticeTimer = setTimeout(() => toast.replaceChildren(), undo ? 10000 : 3500);
 }
 export function connect(ws) {
   workspace = ws;
@@ -116,6 +127,21 @@ window.addEventListener('beforeunload', (e) => {
 });
 for (const modal of [dialog, confirm])
   modal.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && modal === dialog && submit && !locked) {
+      e.preventDefault();
+      dialog.querySelector('form').requestSubmit();
+      return;
+    }
+    const list = e.target.closest('.quickChoices');
+    if (list && ['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const items = [...list.querySelectorAll('button:enabled')];
+      const pos = items.indexOf(e.target) + (e.key === 'ArrowUp' ? -1 : 1);
+      const next =
+        e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (pos + items.length) % items.length;
+      items[next]?.focus();
+      return;
+    }
     if (e.key !== 'Tab') return;
     const elements = [...modal.querySelectorAll('button,input,textarea,select,summary,a[href]')].filter(
       (el) => el.getClientRects().length && !el.matches(':disabled') && el.tabIndex >= 0,
@@ -126,8 +152,9 @@ for (const modal of [dialog, confirm])
       (e.shiftKey ? elements.at(-1) : elements[0])?.focus();
     }
   });
-export function show(title, body, { label, onSubmit, onRemove, bind, extra = '' } = {}) {
+export function show(title, body, { label, onSubmit, onRemove, bind, extra = '', quick = false } = {}) {
   if (!dialog.open) origin = document.activeElement;
+  dialog.classList.toggle('quickDialog', quick);
   dirty = false;
   operation = afterSave = null;
   submit = onSubmit;
@@ -143,7 +170,7 @@ export function show(title, body, { label, onSubmit, onRemove, bind, extra = '' 
     $('#formError').replaceChildren();
     dialog.querySelectorAll('.error').forEach((el) => el.remove());
     for (const el of form.elements) {
-      if (!el.validity) continue;
+      if (!el.willValidate) continue;
       if (!el.validity.valid || (el.required && !el.value.trim())) {
         showError(new Invalid(el.name, el.validationMessage || 'Enter a non-blank value.'));
         return;
@@ -240,11 +267,11 @@ export async function retry() {
     }
   }
 }
-export function commit(kind, base, draft, revision, message, done) {
+export function commit(kind, base, draft, revision, message, done, undo) {
   if (locked || operation) return;
   operation = change(kind, base, draft, revision);
   afterSave = () => {
-    notice(message);
+    notice(message, undo);
     done?.();
   };
   return retry();

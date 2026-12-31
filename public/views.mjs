@@ -21,6 +21,8 @@ import {
   earned,
   payDue,
   nextShoot,
+  pendingReview,
+  readyToDeliver,
 } from './model.mjs';
 import {
   esc,
@@ -35,7 +37,8 @@ import {
   line,
   shootButton,
   thumb,
-  badge,
+  stageButton,
+  deadlineButton,
   timeLabel,
   dateLabel,
   avatar,
@@ -139,8 +142,9 @@ export function tasks(projects) {
       p,
       'amber',
       'review',
-      p.reviews.at(-1)?.status === 'Approved' ? 'Ready to deliver' : 'Awaiting approval',
+      readyToDeliver(p) ? 'Ready to deliver' : pendingReview(p) ? 'Awaiting approval' : 'Start review',
       p.project + ' · ' + p.client,
+      readyToDeliver(p) ? 'deliver' : 'review',
     );
   for (const p of list) {
     if (inconsistent(p))
@@ -194,19 +198,39 @@ export function projectList(state, f, home = false) {
       (!expanded && applied.length
         ? `<div class="filterbar">${esc(applied.join(' · '))} ${clear()}</div>`
         : '');
+  const eligible = home ? [] : list.filter(active);
+  const selection = home ? null : f.selected;
+  if (selection) {
+    const visible = new Set(eligible.map((p) => p.id));
+    for (const id of selection) if (!visible.has(id)) selection.delete(id);
+  }
+  const select =
+    selection || eligible.length
+      ? btn('selectProjects', selection ? 'Done' : 'Select', '', 'textbtn', `aria-pressed="${!!selection}"`)
+      : '';
+  const bulk = selection
+    ? `<div class="bulk row wrap">
+    <label class="flex"><input id="pickAll" type="checkbox" ${eligible.length && selection.size === eligible.length ? 'checked' : ''} ${eligible.length ? '' : 'disabled'}>All active · ${selection.size} selected</label>
+    ${btn('bulk', 'Update selected', '', 'btn primary', selection.size ? '' : 'disabled')}
+  </div>`
+    : '';
   return panel(
-    (home ? 'Active projects' : 'All projects') + ' ' + count(list.length) + (home ? '' : ' ' + toggle),
+    (home ? 'Active projects' : 'All projects') +
+      ' ' +
+      count(list.length) +
+      (home ? '' : ' ' + toggle + select),
     controls +
+      bulk +
       `<div class="tablehead"><span>Project / Client</span><span>Stage</span><span class="own">Owner</span><span>Deadline</span><span class="right">Balance</span><span></span></div>` +
       (list.length
-        ? list.map((p) => projectRow(p, members)).join('')
+        ? list.map((p) => projectRow(p, members, selection)).join('')
         : !projects.length
           ? empty('No projects yet', create())
           : home
             ? empty('No active projects', create())
             : empty('No matching projects', clear())),
     home
-      ? btn('nav', 'View all ' + icon('arrow'), 'projects', 'textbtn')
+      ? btn('active', 'View all ' + icon('arrow'), '', 'textbtn')
       : tabs('stage', ['All', 'Active', ...stages], f.stage),
   );
 }
@@ -218,12 +242,28 @@ function stageBreakdown(projects) {
     .map((stage) => [stage, list.filter((p) => p.stage === stage).length]);
   return `<section class="card breakdown">
     <h2>Active projects by stage</h2>
-    <div class="stageBar" aria-hidden="true">${counts
+    <div class="stageBar">${counts
       .filter(([, n]) => n)
-      .map(([stage, n]) => `<span class="${stage}" style="flex:${n}"></span>`)
+      .map(([stage, n]) =>
+        btn(
+          'byStage',
+          '',
+          stage,
+          stage,
+          `tabindex="-1" style="flex:${n}" aria-label="Show ${stage} projects"`,
+        ),
+      )
       .join('')}</div>
     <div class="stageKey">${counts
-      .map(([stage, n]) => `<span class="${stage}">${stage} <b>${n}</b></span>`)
+      .map(([stage, n]) =>
+        btn(
+          'byStage',
+          `<span class="${stage}">${stage} <b>${n}</b></span>`,
+          stage,
+          'stageLink',
+          `aria-label="Show ${n} ${stage} projects"`,
+        ),
+      )
       .join('')}</div>
   </section>`;
 }
@@ -265,14 +305,20 @@ function agenda({ projects, members }, f) {
   const all = events(projects),
     due = filtered(projects, { stage: 'Active' }).filter((p) => p.deadline);
   const list = all.filter(({ p, s }) => active(p) && s.status !== 'Done');
-  const slot = ({ p, s }) =>
-    shootButton(
-      'sheet',
-      p,
-      s,
-      `<span class="agendaDay"><b>${dateLabel(s.date)}</b><small>${timeLabel(s.time)}</small></span>${thumb(p)}<span class="grow"><b>${esc(p.project)}</b><small>${esc([s.location, nameOf(members, p.ownerId)].filter(Boolean).join(' · '))}</small></span><span class="stage">${esc(s.status)}</span>${icon('next', 'end')}`,
-      'simple',
-    );
+  const slot = ({ p, s }) => {
+    const info = `<span class="agendaDay"><b>${dateLabel(s.date)}</b><small>${timeLabel(s.time)}</small></span>${thumb(p)}<span class="grow"><b>${esc(p.project)}</b><small>${esc([s.location, nameOf(members, p.ownerId)].filter(Boolean).join(' · '))}</small></span>`;
+    const outcome = active(p)
+      ? shootButton(
+          'outcome',
+          p,
+          s,
+          esc(s.status) + icon('down'),
+          'stage',
+          `aria-label="Update outcome for ${esc(p.project)} · ${esc(s.status)}"`,
+        )
+      : `<span class="stage">${esc(s.status)}</span>`;
+    return `<div class="simple splitRow">${shootButton('sheet', p, s, info, 'flex grow rowMain')}${outcome}${icon('next', 'end')}</div>`;
+  };
   const month = all.filter(({ s }) => s.date.slice(0, 7) === dayKey(f.month).slice(0, 7));
   const emptySchedule = empty(
     f.calendar ? 'No shoots this month' : 'No shoots planned',
@@ -286,13 +332,10 @@ function agenda({ projects, members }, f) {
     panel(
       'Upcoming and overdue deadlines',
       due
-        .map((p) =>
-          btn(
-            'open',
-            `<b class="agendaDay ${overdue(p) ? 'bad' : ''}">${dateLabel(p.deadline)}</b><span class="grow"><b>${esc(p.project)}</b><small>${esc(p.client)}</small></span>${badge(p)}${icon('next', 'end')}`,
-            p.id,
-            'simple',
-          ),
+        .map(
+          (p) => `<div class="simple splitRow">${deadlineButton(p, 'agendaDay due')}
+          ${btn('open', `<span class="grow"><b>${esc(p.project)}</b><small>${esc(p.client)}</small></span>`, p.id, 'grow rowMain')}
+          ${stageButton(p)}${icon('next', 'end')}</div>`,
         )
         .join('') || empty('No open deadlines', create()),
     ) +

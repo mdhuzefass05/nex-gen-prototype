@@ -4,6 +4,14 @@
 
 Run `npm run preview` from the project root and open [the studio](http://127.0.0.1:4173). On a fresh checkout, run `npm ci` first. The loopback server uses fictional data and never loads the production configuration. Open a second tab at [a second admin session](http://127.0.0.1:4173/?user=Dev) to try shared editing. Restart the command to reset the preview. The interactive app uses local time. Screenshot tests set the clock to 29 December 2026 at 10 am in Kolkata.
 
+## Quick project updates
+
+Click the stage on an active project to open the [desktop picker](review/quick/desktop-stage.png) or [phone sheet](review/quick/phone-stage.png). The check mark shows the current stage. Choosing Review starts or opens a cut. Returning to Shoot after all shoots are complete prompts for a new booking. Delivery requires an approved cut and confirmation.
+
+Click an owner or deadline to change it, or a balance to open payments. The **⋯** menu also lists project actions. Click a stage in the overview chart to filter Projects, then use **Select** to change owners, deadlines or eligible Shoot and Edit stages together. Review decisions and delivery stay individual. Simple edits offer **Undo** for 10 seconds.
+
+Press **?** for keyboard shortcuts, **N** for a new project or **/** to search. With a project row focused, use **S** for stage, **O** for owner or **D** for deadline. Use the arrow keys and Enter to choose an option. Press Ctrl + Enter or ⌘ + Enter to submit a form.
+
 ## Current UI
 
 Preview the [overview](http://127.0.0.1:4173/), [sign-in screen](http://127.0.0.1:4173/?user=login) or [8 px alignment grid](http://127.0.0.1:4173/?grid=8). The grid is available only in the local preview. The motion button pauses or resumes the reflection on the lake. Reduced motion keeps the photograph still and hides the button.

@@ -18,6 +18,7 @@ import {
 import { projectForm, projectDetails, stageForm, memberForm, workForm, markPaid } from './forms.mjs';
 import { dataTools, exportPayroll } from './data.mjs';
 import { workflow } from './workflows.mjs';
+import { quickStage, quickOwner, quickDate, projectMenu, bulkEdit } from './quick.mjs';
 
 setup();
 const cfg = window.NEXGEN_SUPABASE_CONFIG;
@@ -99,6 +100,7 @@ function render() {
         id: focus.id,
         action: focus.dataset.action,
         key: focus.dataset.id,
+        pick: focus.dataset.pick,
         start: focus.selectionStart,
         end: focus.selectionEnd,
       }
@@ -107,8 +109,11 @@ function render() {
   if (marker) {
     const el = marker.id
       ? content.querySelector('#' + marker.id)
-      : [...content.querySelectorAll('button')].find(
-          (b) => b.dataset.action === marker.action && b.dataset.id === marker.key,
+      : [...content.querySelectorAll('button, [data-pick]')].find(
+          (b) =>
+            b.dataset.action === marker.action &&
+            b.dataset.id === marker.key &&
+            b.dataset.pick === marker.pick,
         );
     el?.focus({ preventScroll: true });
     if (el && marker.start != null) el.setSelectionRange(marker.start, marker.end);
@@ -248,23 +253,43 @@ function account(more) {
     more ? 'More' : 'Account',
     `<div><h3>${esc(user)}</h3><small>Studio admin · ${esc(status)}</small></div><div class="sources">
  ${more ? ['people', 'money', 'crew'].map((key) => navLink(key, page)).join('') : ''}
- ${btn('tools', icon('projects') + ' Data tools')}${btn('logout', 'Sign out', '', 'btn bad')}</div>`,
+ ${btn('tools', icon('projects') + ' Data tools')}${btn('shortcuts', 'Keyboard shortcuts')}${btn('logout', 'Sign out', '', 'btn bad')}</div>`,
+  );
+}
+function shortcuts() {
+  show(
+    'Keyboard shortcuts',
+    `<div class="stack">
+    <p><kbd>/</kbd> Search projects</p><p><kbd>N</kbd> New project</p>
+    <p>With a project row focused, press <kbd>S</kbd> for stage, <kbd>O</kbd> for owner or <kbd>D</kbd> for deadline.</p>
+    <p><kbd>↑</kbd> <kbd>↓</kbd> Move through choices</p><p><kbd>Enter</kbd> Choose an action</p>
+    <p><kbd>Ctrl / ⌘ + Enter</kbd> Submit a form</p><p><kbd>Esc</kbd> Close a dialog</p>
+    <p><kbd>?</kbd> Show shortcuts</p></div>`,
+    { quick: true },
   );
 }
 document.addEventListener('keydown', (e) => {
   if (
-    e.key === '/' &&
-    ws?.state &&
-    !$('#dlg').open &&
-    !$('#confirm').open &&
-    !e.ctrlKey &&
-    !e.metaKey &&
-    !e.altKey &&
-    !e.target.closest('input,textarea,select,[contenteditable]')
-  ) {
-    e.preventDefault();
-    search();
-  }
+    !ws?.state ||
+    $('#dlg').open ||
+    $('#confirm').open ||
+    e.repeat ||
+    e.isComposing ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    e.target.closest('input,textarea,select,[contenteditable]')
+  )
+    return;
+  const key = e.key.toLowerCase();
+  const row = e.target.closest('.project');
+  const action = { s: 'quickStage', o: 'quickOwner', d: 'quickDate' }[key];
+  if (key === '/') search();
+  else if (key === 'n') projectForm(ws);
+  else if (key === '?') shortcuts();
+  else if (row && action) row.querySelector(`[data-action="${action}"]`)?.click();
+  else return;
+  e.preventDefault();
 });
 $('#content').oninput = (e) => {
   const key = e.target.id;
@@ -274,6 +299,15 @@ $('#content').oninput = (e) => {
   }
 };
 $('#content').onchange = (e) => {
+  if (filters.selected && (e.target.id === 'pickAll' || e.target.hasAttribute('data-pick'))) {
+    const picks = e.target.id === 'pickAll' ? document.querySelectorAll('#content [data-pick]') : [e.target];
+    for (const item of picks) {
+      if (e.target.checked) filters.selected.add(item.dataset.pick);
+      else filters.selected.delete(item.dataset.pick);
+    }
+    render();
+    return;
+  }
   const key = e.target.id;
   if (['client', 'owner', 'sort', 'member', 'workDate', 'unpaid'].includes(key)) {
     filters[key] = key === 'unpaid' ? e.target.checked : e.target.value;
@@ -306,6 +340,15 @@ document.addEventListener('click', async (e) => {
         return signOut();
       case 'search':
         return search();
+      case 'shortcuts':
+        return shortcuts();
+      case 'selectProjects':
+        filters.selected = filters.selected ? null : new Set();
+        break;
+      case 'bulk':
+        return bulkEdit(ws, filters.selected);
+      case 'byStage':
+        return navigate('projects', { stage: id });
       case 'tasks':
         return show('Needs attention', tasks(projects).join(''));
       case 'nav':
@@ -342,10 +385,12 @@ document.addEventListener('click', async (e) => {
         break;
       case 'new':
         return projectForm(ws);
+      case 'newOnDay':
+        return projectForm(ws, null, $('#dlg [name="date"]').value);
       case 'member':
         return memberForm(ws, find(members, id));
       case 'work':
-        return workForm(ws, find(workLogs, id));
+        return workForm(ws, find(workLogs, id), filters);
       case 'mark':
         return markPaid(ws, find(workLogs, id));
       case 'book':
@@ -357,6 +402,10 @@ document.addEventListener('click', async (e) => {
         }
         if (action === 'open') return projectDetails(ws, p);
         if (action === 'edit') return projectForm(ws, p);
+        if (action === 'projectMenu') return projectMenu(p);
+        if (action === 'quickStage') return quickStage(ws, p, user);
+        if (action === 'quickOwner') return quickOwner(ws, p);
+        if (action === 'quickDate') return quickDate(ws, p);
         if (['advance', 'reopen', 'deliver'].includes(action)) return stageForm(ws, p, action);
         return workflow(ws, action, p, shoot, user);
     }
